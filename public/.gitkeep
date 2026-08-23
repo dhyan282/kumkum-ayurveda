@@ -1,0 +1,5 @@
+# Photographs go in this folder.
+#
+# Drop files here (kumkum.jpg, clinic-front.jpg, …) and point to them from
+# src/site.config.ts as "/kumkum.jpg", "/clinic-front.jpg", and so on.
+# Any image slot left as "" renders a drawn botanical panel instead.

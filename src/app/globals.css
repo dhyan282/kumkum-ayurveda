@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── base ─────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: light;
+    /* one shared breathing cadence: inhale 4 · hold 7 · exhale 8 */
+    --breath: 19s;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-sandal font-sans text-ink antialiased;
+    font-feature-settings: "ss01" on, "cv05" on;
+    overflow-x: hidden;
+  }
+
+  /* paper fibre — keeps the ivory from reading as flat #fff */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold text-tulsi;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #f3e4bc;
+    color: #0e3a2b;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d19a21;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* ── components ───────────────────────────────────────────────────────── */
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  /* Leaf geometry: two opposite corners drawn long, like a tulsi leaf.
+     Used on cards and image frames instead of a uniform border radius. */
+  .leaf {
+    border-radius: 4.5rem 0.5rem 4.5rem 0.5rem;
+  }
+  .leaf-flip {
+    border-radius: 0.5rem 4.5rem 0.5rem 4.5rem;
+  }
+  .leaf-sm {
+    border-radius: 2rem 0.375rem 2rem 0.375rem;
+  }
+  @media (max-width: 640px) {
+    .leaf,
+    .leaf-flip {
+      border-radius: 2.25rem 0.5rem 2.25rem 0.5rem;
+    }
+  }
+
+  /* Section label: mono, tracked, with a stem-and-leaf tick */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-mono text-2xs uppercase tracking-[0.22em] text-leaf;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+  .eyebrow-center::before {
+    display: none;
+  }
+
+  .rule {
+    @apply h-px w-full border-0 bg-tulsi/12;
+  }
+
+  /* buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ease-unfurl;
+  }
+  .btn-primary {
+    @apply btn bg-tulsi text-sandal shadow-press hover:-translate-y-0.5 hover:bg-tulsi-soft hover:shadow-lift;
+  }
+  .btn-gold {
+    @apply btn bg-turmeric text-tulsi-deep hover:-translate-y-0.5 hover:bg-turmeric-deep hover:text-sandal hover:shadow-glow;
+  }
+  .btn-ghost {
+    @apply btn border border-tulsi/25 bg-transparent text-tulsi hover:-translate-y-0.5 hover:border-tulsi/50 hover:bg-tulsi/[0.04];
+  }
+  .btn-ghost-light {
+    @apply btn border border-sandal/30 bg-transparent text-sandal hover:border-turmeric hover:text-turmeric;
+  }
+  .btn:disabled {
+    @apply pointer-events-none opacity-55;
+  }
+
+  /* surfaces */
+  .card {
+    @apply relative border border-tulsi/10 bg-paper p-7 shadow-lift transition-all duration-500 ease-unfurl sm:p-8;
+  }
+  .card-dark {
+    @apply relative border border-sandal/12 bg-tulsi-soft/40 p-7 sm:p-8;
+  }
+  .inset {
+    @apply border border-tulsi/10 bg-shell/70;
+  }
+
+  /* Hairline in brass, used to top a card or split a stat row */
+  .brass {
+    @apply bg-turmeric-sheen;
+  }
+
+  /* pointer-tracked warm glow behind a card (see Spotlight in Motion.tsx) */
+  .spotlight {
+    isolation: isolate;
+  }
+  .spotlight-layer {
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    background: radial-gradient(
+      16rem 16rem at var(--mx, 50%) var(--my, 50%),
+      rgba(209, 154, 33, 0.22),
+      transparent 70%
+    );
+  }
+  .spotlight:hover .spotlight-layer {
+    opacity: 1;
+  }
+
+  /* chips + tags */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-tulsi/15 bg-paper px-3 py-1 font-mono text-2xs uppercase tracking-[0.14em] text-muted;
+  }
+  .chip-gold {
+    @apply chip border-turmeric/45 bg-turmeric/10 text-turmeric-deep;
+  }
+
+  /* forms */
+  .label {
+    @apply mb-1.5 block font-mono text-2xs uppercase tracking-[0.16em] text-muted;
+  }
+  .field {
+    @apply w-full rounded-xl border border-tulsi/15 bg-paper px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/55 transition-colors duration-200;
+  }
+  .field:hover {
+    @apply border-tulsi/28;
+  }
+  .field:focus {
+    @apply border-turmeric outline-none ring-4 ring-turmeric/15;
+  }
+  .field-error {
+    @apply border-pitta ring-4 ring-pitta/12;
+  }
+  .help {
+    @apply mt-1.5 text-xs text-muted;
+  }
+  .error-text {
+    @apply mt-1.5 text-xs font-medium text-pitta;
+  }
+
+  /* Sanskrit lines from the classical texts */
+  .sanskrit {
+    @apply font-sanskrit italic;
+  }
+
+  /* animated underline for text links */
+  .link {
+    @apply relative text-tulsi transition-colors duration-200 hover:text-turmeric-deep;
+  }
+  .link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .link:hover::after,
+  .link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* long-form copy (treatment + blog bodies) */
+  .longform {
+    @apply text-[1.02rem] leading-[1.75] text-ink/85;
+  }
+  .longform > * + * {
+    @apply mt-5;
+  }
+  .longform h3 {
+    @apply mt-10 text-xl font-semibold;
+  }
+  .longform strong {
+    @apply font-semibold text-tulsi;
+  }
+  .longform ul {
+    @apply space-y-2.5 pl-0;
+  }
+  .longform li {
+    @apply relative pl-6;
+  }
+  .longform li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 0.5rem 0 0.5rem 0;
+    background: #d19a21;
+  }
+}
+
+/* ── utilities ────────────────────────────────────────────────────────── */
+@layer utilities {
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .grain-dark {
+    background-image: radial-gradient(rgba(247, 242, 229, 0.08) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+/* ── motion preferences ───────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
